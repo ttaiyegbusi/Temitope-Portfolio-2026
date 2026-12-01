@@ -15,6 +15,7 @@ interface ProjectCardProps {
   index?: number;
   ready?: boolean;
   tilt?: boolean;
+  locked?: boolean;
 }
 
 const MAX_TILT = 7; // degrees
@@ -30,6 +31,7 @@ export function ProjectCard({
   index = 0,
   ready = true,
   tilt = false,
+  locked = false,
 }: ProjectCardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [pos, setPos] = useState({ x: 0, y: 0 });
@@ -38,7 +40,7 @@ export function ProjectCard({
   const [thumbLoaded, setThumbLoaded] = useState(false);
 
   // --- One-by-one reveal on scroll ---
-  const rootRef = useRef<HTMLAnchorElement>(null);
+  const rootRef = useRef<HTMLElement>(null);
   const [revealed, setRevealed] = useState(false);
 
   useEffect(() => {
@@ -91,15 +93,15 @@ export function ProjectCard({
     setRot({ rx: 0, ry: 0 });
   }
 
-  return (
-    <Link
-      ref={rootRef}
-      href={`/work/${slug}`}
-      className={`group flex flex-col gap-2.5 transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] ${
-        revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-      }`}
-      style={{ transitionDelay: revealed ? `${(index % 4) * 100}ms` : "0ms" }}
-    >
+  const rootClassName = `group flex flex-col gap-2.5 transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] will-change-[opacity,transform] ${
+    revealed ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+  } ${locked ? "cursor-not-allowed" : ""}`;
+  const rootStyle = {
+    transitionDelay: revealed ? `${(index % 4) * 100}ms` : "0ms",
+  } as const;
+
+  const inner = (
+    <>
       <div
         ref={cardRef}
         onMouseMove={handleMouseMove}
@@ -161,16 +163,40 @@ export function ProjectCard({
             />
           </>
         )}
-        <span
-          className="pointer-events-none absolute whitespace-nowrap text-xs font-normal tracking-[0.01em] text-text-strong bg-bg-white rounded-md px-1.5 py-0.5 transition-opacity duration-200 -translate-x-1/2 -translate-y-1/2 hidden md:block"
-          style={{
-            left: pos.x,
-            top: pos.y,
-            opacity: visible ? 1 : 0,
-          }}
-        >
-          View project
-        </span>
+        {!locked && (
+          <span
+            className="pointer-events-none absolute whitespace-nowrap text-xs font-normal tracking-[0.01em] text-text-strong bg-bg-white rounded-md px-1.5 py-0.5 transition-opacity duration-200 -translate-x-1/2 -translate-y-1/2 hidden md:block"
+            style={{
+              left: pos.x,
+              top: pos.y,
+              opacity: visible ? 1 : 0,
+            }}
+          >
+            View project
+          </span>
+        )}
+
+        {locked && (
+          <>
+            {/* Dim overlay on hover */}
+            <div
+              className="pointer-events-none absolute inset-0 bg-[#0a1733]/55 transition-opacity duration-300"
+              style={{ opacity: visible ? 1 : 0 }}
+            />
+            {/* Locked pill — follows the cursor like the "View project" pill */}
+            <span
+              className="pointer-events-none absolute z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-bg-white px-3 py-1.5 text-sm font-normal text-text-strong shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-opacity duration-200 -translate-x-1/2 -translate-y-1/2 hidden md:flex"
+              style={{
+                left: pos.x,
+                top: pos.y,
+                opacity: visible ? 1 : 0,
+              }}
+            >
+              <LockIcon />
+              Locked Project
+            </span>
+          </>
+        )}
       </div>
       <div className="flex flex-col gap-1">
         <div className="flex items-center gap-1.5 text-sm font-normal text-text-soft">
@@ -184,6 +210,38 @@ export function ProjectCard({
         </div>
         <p className="text-sm md:text-base font-normal text-black leading-snug">{description}</p>
       </div>
+    </>
+  );
+
+  if (locked) {
+    return (
+      <div
+        ref={rootRef as React.RefObject<HTMLDivElement>}
+        className={rootClassName}
+        style={rootStyle}
+        aria-disabled="true"
+      >
+        {inner}
+      </div>
+    );
+  }
+
+  return (
+    <Link
+      ref={rootRef as React.RefObject<HTMLAnchorElement>}
+      href={`/work/${slug}`}
+      className={rootClassName}
+      style={rootStyle}
+    >
+      {inner}
     </Link>
+  );
+}
+
+function LockIcon() {
+  return (
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm3 8H9V7a3 3 0 0 1 6 0v3z" />
+    </svg>
   );
 }

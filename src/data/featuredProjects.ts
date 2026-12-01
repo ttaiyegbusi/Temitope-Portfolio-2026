@@ -7,6 +7,8 @@ export interface FeaturedProject {
   tags: string[];
   /** Hidden from the home page grid, but still shown on the /work page. */
   hideOnHome?: boolean;
+  /** Not clickable — shows a "Locked Project" overlay on hover. */
+  locked?: boolean;
 }
 
 export const featuredProjects: FeaturedProject[] = [
@@ -49,6 +51,7 @@ export const featuredProjects: FeaturedProject[] = [
     thumbnail: "/images/timein-plus/home-web.jpg",
     mobileThumbnail: "/images/timein-plus/mobile-thumb.jpg",
     tags: ["HRM", "SAAS"],
+    locked: true,
   },
   {
     title: "TurboPay",
