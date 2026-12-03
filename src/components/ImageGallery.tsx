@@ -101,7 +101,7 @@ export function ImageGallery({ images, captions, title }: ImageGalleryProps) {
       <div className="flex flex-col items-center gap-2">
         <ImageLightbox src={images[0]} alt={`${title} 1`}>
           <div className="relative w-full max-w-[600px] overflow-hidden rounded-lg bg-bg-white">
-            <GalleryImage src={images[0]} alt={`${title} 1`} />
+            <GalleryImage src={images[0]} alt={`${title} 1`} sizes="(max-width: 767px) 100vw, 600px" />
           </div>
         </ImageLightbox>
         {captions && captions[0] && (
@@ -129,7 +129,7 @@ export function ImageGallery({ images, captions, title }: ImageGalleryProps) {
           <div key={i} data-slide className="shrink-0 flex flex-col gap-2">
             <ImageLightbox src={img} alt={`${title} ${i + 1}`} images={images} startIndex={i}>
               <div className="relative w-[75vw] md:w-[460px] overflow-hidden rounded-lg bg-bg-white">
-                <GalleryImage src={img} alt={`${title} ${i + 1}`} />
+                <GalleryImage src={img} alt={`${title} ${i + 1}`} sizes="(max-width: 767px) 75vw, 460px" />
               </div>
             </ImageLightbox>
             {captions && captions[i] && (
@@ -161,7 +161,7 @@ export function ImageGallery({ images, captions, title }: ImageGalleryProps) {
   );
 }
 
-function GalleryImage({ src, alt }: { src: string; alt: string }) {
+function GalleryImage({ src, alt, sizes }: { src: string; alt: string; sizes?: string }) {
   const [loaded, setLoaded] = useState(false);
   return (
     <>
@@ -172,6 +172,7 @@ function GalleryImage({ src, alt }: { src: string; alt: string }) {
         width={1400}
         height={1000}
         quality={82}
+        sizes={sizes}
         onLoad={() => setLoaded(true)}
         className={`w-full h-auto pointer-events-none transition-opacity duration-500 ${
           loaded ? "opacity-100" : "opacity-0"

@@ -28,6 +28,16 @@ body {
   transition: background-color 0.3s ease, color 0.3s ease;
 }
 
+/* Visible focus ring for keyboard users only (not on mouse/touch). */
+:focus-visible {
+  outline: 2px solid var(--color-text-strong);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+:focus:not(:focus-visible) {
+  outline: none;
+}
+
 html[data-transitioning] *,
 html[data-transitioning] *::before,
 html[data-transitioning] *::after {

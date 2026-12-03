@@ -206,6 +206,25 @@ export function PullCord() {
     startAnim();
   }, [toggle, startAnim]);
 
+  const onKeyDown = useCallback(
+    (e: React.KeyboardEvent) => {
+      if (e.key !== "Enter" && e.key !== " ") return;
+      e.preventDefault();
+      if (cooldown.current) return;
+      cooldown.current = true;
+      playSound("snap");
+      // Mimic the tap: a quick pull-and-snap, then toggle.
+      pos.current = { x: 0, y: CORD_REST_Y + 40 };
+      vel.current = { x: 0, y: -8 };
+      startAnim();
+      setTimeout(() => toggle(), 80);
+      setTimeout(() => {
+        cooldown.current = false;
+      }, 500);
+    },
+    [toggle, startAnim]
+  );
+
   useEffect(() => {
     const handler = () => {
       if (dragging.current) {
@@ -266,6 +285,7 @@ export function PullCord() {
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={onPointerUp}
+        onKeyDown={onKeyDown}
         role="button"
         tabIndex={0}
         aria-label="Pull to toggle light/dark mode"

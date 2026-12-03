@@ -112,13 +112,21 @@ export function ImageLightbox({
 
   return (
     <>
-      <div onClick={handleOpen} className="cursor-zoom-in">
+      <button
+        type="button"
+        onClick={handleOpen}
+        aria-label={`View ${alt} full screen`}
+        className="block w-full cursor-zoom-in text-left"
+      >
         {children}
-      </div>
+      </button>
       {open &&
         typeof document !== "undefined" &&
         createPortal(
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-label={alt}
           className="fixed inset-0 z-[9999] flex items-center justify-center bg-black/80 backdrop-blur-sm select-none"
           onClick={handleOverlayClick}
           onTouchStart={handleTouchStart}
@@ -127,6 +135,8 @@ export function ImageLightbox({
           style={{ touchAction: "pan-y" }}
         >
           <button
+            type="button"
+            aria-label="Close"
             onClick={(e) => { e.stopPropagation(); close(); }}
             className="absolute top-5 right-5 text-white/80 hover:text-white transition-colors z-20"
           >
@@ -139,6 +149,8 @@ export function ImageLightbox({
           {gallery && (
             <>
               <button
+                type="button"
+                aria-label="Previous image"
                 onClick={(e) => { e.stopPropagation(); prev(); }}
                 className="absolute left-3 md:left-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors backdrop-blur-sm"
               >
@@ -147,6 +159,8 @@ export function ImageLightbox({
                 </svg>
               </button>
               <button
+                type="button"
+                aria-label="Next image"
                 onClick={(e) => { e.stopPropagation(); next(); }}
                 className="absolute right-3 md:right-5 top-1/2 -translate-y-1/2 z-20 w-10 h-10 md:w-12 md:h-12 flex items-center justify-center rounded-full bg-black/40 hover:bg-black/60 text-white transition-colors backdrop-blur-sm"
               >
@@ -159,6 +173,9 @@ export function ImageLightbox({
                 {gallery.map((_, i) => (
                   <button
                     key={i}
+                    type="button"
+                    aria-label={`Go to image ${i + 1}`}
+                    aria-current={i === index}
                     onClick={(e) => { e.stopPropagation(); setIndex(i); }}
                     className={`w-2 h-2 rounded-full transition-colors ${i === index ? "bg-white" : "bg-white/40"}`}
                   />

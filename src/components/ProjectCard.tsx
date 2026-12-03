@@ -142,6 +142,7 @@ export function ProjectCard({
                 width={1050}
                 height={810}
                 quality={82}
+                sizes="100vw"
                 onLoad={() => setThumbLoaded(true)}
                 className={`w-full h-full object-cover scale-[1.02] md:hidden transition-opacity duration-500 ${
                   thumbLoaded ? "opacity-100" : "opacity-0"
@@ -154,6 +155,7 @@ export function ProjectCard({
               width={800}
               height={600}
               quality={82}
+              sizes="(max-width: 767px) 100vw, 360px"
               onLoad={() => setThumbLoaded(true)}
               className={`w-full h-full object-cover ease-out transition-[opacity,transform] duration-500 ${
                 thumbLoaded ? "opacity-100" : "opacity-0"
