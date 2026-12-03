@@ -143,7 +143,7 @@ export function ProjectCard({
                 height={810}
                 quality={82}
                 onLoad={() => setThumbLoaded(true)}
-                className={`w-full h-full object-cover md:hidden transition-opacity duration-500 ${
+                className={`w-full h-full object-cover scale-[1.02] md:hidden transition-opacity duration-500 ${
                   thumbLoaded ? "opacity-100" : "opacity-0"
                 }`}
               />
@@ -158,7 +158,7 @@ export function ProjectCard({
               className={`w-full h-full object-cover ease-out transition-[opacity,transform] duration-500 ${
                 thumbLoaded ? "opacity-100" : "opacity-0"
               } ${mobileThumbnail ? "hidden md:block" : ""} ${
-                tilt ? (visible ? "scale-[1.06]" : "scale-100") : ""
+                tilt ? (visible ? "scale-[1.06]" : "scale-[1.02]") : "scale-[1.02]"
               }`}
             />
           </>
