@@ -178,9 +178,9 @@ export function ProjectCard({
 
         {locked && (
           <>
-            {/* Dim overlay on hover */}
+            {/* Frosted-glass overlay on hover */}
             <div
-              className="pointer-events-none absolute inset-0 bg-[#0a1733]/55 transition-opacity duration-300"
+              className="pointer-events-none absolute inset-0 bg-black/15 backdrop-blur-[3px] transition-opacity duration-300 ease-out"
               style={{ opacity: visible ? 1 : 0 }}
             />
             {/* Locked pill — same size/style as the "View project" pill */}
