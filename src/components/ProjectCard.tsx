@@ -183,9 +183,9 @@ export function ProjectCard({
               className="pointer-events-none absolute inset-0 bg-[#0a1733]/55 transition-opacity duration-300"
               style={{ opacity: visible ? 1 : 0 }}
             />
-            {/* Locked pill — follows the cursor like the "View project" pill */}
+            {/* Locked pill — same size/style as the "View project" pill */}
             <span
-              className="pointer-events-none absolute z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full bg-bg-white px-3 py-1.5 text-sm font-normal text-text-strong shadow-[0_8px_24px_rgba(0,0,0,0.18)] transition-opacity duration-200 -translate-x-1/2 -translate-y-1/2 hidden md:flex"
+              className="pointer-events-none absolute z-10 flex items-center gap-1 whitespace-nowrap text-xs font-normal tracking-[0.01em] text-text-strong bg-bg-white rounded-md px-1.5 py-0.5 transition-opacity duration-200 -translate-x-1/2 -translate-y-1/2 hidden md:flex"
               style={{
                 left: pos.x,
                 top: pos.y,
@@ -240,7 +240,7 @@ export function ProjectCard({
 
 function LockIcon() {
   return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
       <path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm3 8H9V7a3 3 0 0 1 6 0v3z" />
     </svg>
   );
