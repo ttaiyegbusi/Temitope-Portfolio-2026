@@ -16,7 +16,7 @@ export default function ContactPage() {
           </a>
           <div className="flex items-center gap-4">
             <a
-              href="https://dribbble.com"
+              href="https://dribbble.com/ttaiyegbusi"
               target="_blank"
               rel="noopener noreferrer"
               className="text-base text-text-soft hover:text-black transition-colors"
@@ -24,7 +24,7 @@ export default function ContactPage() {
               Dribbble
             </a>
             <a
-              href="https://linkedin.com"
+              href="https://www.linkedin.com/in/ttaiyegbusi/"
               target="_blank"
               rel="noopener noreferrer"
               className="text-base text-text-soft hover:text-black transition-colors"
@@ -32,7 +32,7 @@ export default function ContactPage() {
               LinkedIn
             </a>
             <a
-              href="https://github.com"
+              href="https://github.com/ttaiyegbusi"
               target="_blank"
               rel="noopener noreferrer"
               className="text-base text-text-soft hover:text-black transition-colors"

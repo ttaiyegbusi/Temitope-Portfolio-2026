@@ -25,6 +25,7 @@ export function ImageLightbox({
   const swiped = useRef(false);
 
   const [loaded, setLoaded] = useState(false);
+  const overlayRef = useRef<HTMLDivElement>(null);
 
   const gallery = images && images.length > 1 ? images : null;
   const currentSrc = gallery ? gallery[index] : src;
@@ -56,16 +57,43 @@ export function ImageLightbox({
 
   useEffect(() => {
     if (!open) return;
+    // Remember what was focused so we can restore it on close.
+    const prevActive = document.activeElement as HTMLElement | null;
+
     function onKey(e: KeyboardEvent) {
-      if (e.key === "Escape") close();
-      if (e.key === "ArrowLeft") prev();
-      if (e.key === "ArrowRight") next();
+      if (e.key === "Escape") return close();
+      if (e.key === "ArrowLeft") return prev();
+      if (e.key === "ArrowRight") return next();
+      if (e.key === "Tab") {
+        // Trap focus within the dialog.
+        const root = overlayRef.current;
+        if (!root) return;
+        const items = root.querySelectorAll<HTMLElement>("button:not([disabled])");
+        if (items.length === 0) return;
+        const first = items[0];
+        const last = items[items.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     }
+
     document.addEventListener("keydown", onKey);
     document.body.style.overflow = "hidden";
+    // Move focus into the dialog once it mounts.
+    const raf = requestAnimationFrame(() => {
+      overlayRef.current?.querySelector<HTMLElement>("button")?.focus();
+    });
+
     return () => {
       document.removeEventListener("keydown", onKey);
       document.body.style.overflow = "";
+      cancelAnimationFrame(raf);
+      prevActive?.focus?.();
     };
   }, [open, close, prev, next]);
 
@@ -124,6 +152,7 @@ export function ImageLightbox({
         typeof document !== "undefined" &&
         createPortal(
         <div
+          ref={overlayRef}
           role="dialog"
           aria-modal="true"
           aria-label={alt}

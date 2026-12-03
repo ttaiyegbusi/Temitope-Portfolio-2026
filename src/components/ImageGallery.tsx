@@ -99,9 +99,9 @@ export function ImageGallery({ images, captions, title }: ImageGalleryProps) {
   if (images.length === 1) {
     return (
       <div className="flex flex-col items-center gap-2">
-        <ImageLightbox src={images[0]} alt={`${title} 1`}>
+        <ImageLightbox src={images[0]} alt={captions?.[0] || `${title} 1`}>
           <div className="relative w-full max-w-[600px] overflow-hidden rounded-lg bg-bg-white">
-            <GalleryImage src={images[0]} alt={`${title} 1`} sizes="(max-width: 767px) 100vw, 600px" />
+            <GalleryImage src={images[0]} alt={captions?.[0] || `${title} 1`} sizes="(max-width: 767px) 100vw, 600px" />
           </div>
         </ImageLightbox>
         {captions && captions[0] && (
@@ -127,9 +127,9 @@ export function ImageGallery({ images, captions, title }: ImageGalleryProps) {
       >
         {images.map((img, i) => (
           <div key={i} data-slide className="shrink-0 flex flex-col gap-2">
-            <ImageLightbox src={img} alt={`${title} ${i + 1}`} images={images} startIndex={i}>
+            <ImageLightbox src={img} alt={captions?.[i] || `${title} ${i + 1}`} images={images} startIndex={i}>
               <div className="relative w-[75vw] md:w-[460px] overflow-hidden rounded-lg bg-bg-white">
-                <GalleryImage src={img} alt={`${title} ${i + 1}`} sizes="(max-width: 767px) 75vw, 460px" />
+                <GalleryImage src={img} alt={captions?.[i] || `${title} ${i + 1}`} sizes="(max-width: 767px) 75vw, 460px" />
               </div>
             </ImageLightbox>
             {captions && captions[i] && (

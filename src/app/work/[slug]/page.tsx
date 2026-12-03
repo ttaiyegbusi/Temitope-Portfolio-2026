@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { projects, getProject, getNextCaseStudy } from "@/data/projects";
@@ -12,6 +13,39 @@ import { FadeInImage } from "@/components/FadeInImage";
 
 export function generateStaticParams() {
   return projects.map((p) => ({ slug: p.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const project = getProject(slug);
+  if (!project) return {};
+
+  const title = `${project.title} — Temitope Aiyegbusi`;
+  const description = project.description;
+  const images = project.thumbnail ? [project.thumbnail] : undefined;
+
+  return {
+    title,
+    description,
+    alternates: { canonical: `/work/${slug}` },
+    openGraph: {
+      title,
+      description,
+      type: "article",
+      url: `/work/${slug}`,
+      images,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images,
+    },
+  };
 }
 
 export default async function CaseStudyPage({
