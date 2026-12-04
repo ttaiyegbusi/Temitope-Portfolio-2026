@@ -49,9 +49,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     <AppReadyContext.Provider value={ready}>
       {loading && <Preloader onFinish={handleFinish} />}
       <div
+        id="main-content"
+        tabIndex={-1}
         style={{
           opacity: loading ? 0 : 1,
           transition: "opacity 0.3s ease",
+          outline: "none",
         }}
       >
         {children}

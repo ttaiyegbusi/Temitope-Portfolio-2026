@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { Navigation } from "@/components/Navigation";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -54,6 +54,29 @@ export const metadata: Metadata = {
   },
 };
 
+export const viewport: Viewport = {
+  // Colours the mobile browser chrome to match the page background.
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f7f7f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0a0a0a" },
+  ],
+};
+
+// Person structured data so search engines understand who the site is about.
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Temitope Aiyegbusi",
+  url: siteUrl,
+  jobTitle: "Product Designer & Agentic Engineer",
+  description,
+  sameAs: [
+    "https://dribbble.com/ttaiyegbusi",
+    "https://www.linkedin.com/in/ttaiyegbusi/",
+    "https://github.com/ttaiyegbusi",
+  ],
+};
+
 export default function RootLayout({
   children,
 }: {
@@ -62,6 +85,16 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
       <body className="antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
+        <a
+          href="#main-content"
+          className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:rounded-md focus:bg-bg-white focus:px-4 focus:py-2 focus:text-sm focus:text-text-strong focus:shadow-lg"
+        >
+          Skip to content
+        </a>
         <ThemeProvider>
           <AppShell>
             {children}

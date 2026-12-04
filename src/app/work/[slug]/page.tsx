@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import { projects, getProject, getNextCaseStudy } from "@/data/projects";
+import { siteUrl } from "@/lib/site";
 import { CaseStudySidebar } from "@/components/CaseStudySidebar";
 import { VideoPlayer } from "@/components/VideoPlayer";
 import { MobileScrollbar } from "@/components/MobileScrollbar";
@@ -59,8 +60,27 @@ export default async function CaseStudyPage({
 
   const nextProject = getNextCaseStudy(slug);
 
+  const jsonLd = {
+    "@context": "https://schema.org",
+    "@type": "CreativeWork",
+    name: project.title,
+    description: project.description,
+    url: `${siteUrl}/work/${slug}`,
+    ...(project.thumbnail ? { image: `${siteUrl}${project.thumbnail}` } : {}),
+    keywords: project.tags?.join(", "),
+    author: {
+      "@type": "Person",
+      name: "Temitope Aiyegbusi",
+      url: siteUrl,
+    },
+  };
+
   return (
     <div data-page-transition className="page-transition-enter">
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+    />
     <MobileScrollbar items={project.tocItems} />
     <main className="w-full max-w-[960px] mx-auto px-5 md:px-6 pb-28 md:pb-32">
       {/* Sticky top bar */}
